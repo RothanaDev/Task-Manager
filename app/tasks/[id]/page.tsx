@@ -6,11 +6,12 @@ import { ArrowLeft, Paperclip } from "lucide-react"
 import Link from "next/link"
 import { formatDistanceToNow } from "date-fns"
 import { notFound } from "next/navigation"
+import type { Task } from "@/lib/types"
 
 export default async function TaskDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
-  const task = await getTask(id)
+  const task: Task | null = await getTask(id)
   if (!task) {
     notFound()
   }

@@ -58,7 +58,7 @@ export default function ProjectsPage() {
                 <CardHeader>
                   <div className="flex items-start gap-3 mb-2">
                     <div
-                      className={`w-10 h-10 rounded-lg ${project.color} flex-shrink-0`}
+                      className={`w-10 h-10 rounded-lg ${project.color} shrink-0`}
                     />
                     <div className="flex-1">
                       <CardTitle className="text-lg">{project.name}</CardTitle>
