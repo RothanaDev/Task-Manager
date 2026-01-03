@@ -6,6 +6,7 @@ import { AlertCircle, ArrowLeft, Settings } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import type { Project, Task } from "@/lib/types";
 
 const projectTeamMembers: {
   [key: string]: Array<{
@@ -96,14 +97,11 @@ const projectTeamMembers: {
  
 };
 
-export default async function ProjectDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const project = getProject(id);
-  const tasks = getTasksByProject(id);
+
+export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const project: Project | null = await getProject(id)
+  const tasks: Task[] = await getTasksByProject(id)
 
   if (!project) {
     return (
@@ -113,7 +111,7 @@ export default async function ProjectDetailPage({
           <AlertDescription>Failed to load project</AlertDescription>
         </Alert>
       </div>
-    );
+    )
   }
 
   const stats = {
@@ -121,10 +119,10 @@ export default async function ProjectDetailPage({
     completed: project.tasksCompleted,
     inProgress: tasks.filter((t) => t.status === "in-progress").length,
     todo: tasks.filter((t) => t.status === "todo").length,
-  };
+  }
 
-  const progressPercent = (project.tasksCompleted / project.tasksTotal) * 100;
-  const teamMembers = projectTeamMembers[id] || [];
+  const progressPercent = (project.tasksCompleted / project.tasksTotal) * 100
+  const teamMembers = projectTeamMembers[id] || []
 
   return (
     <div className="p-8">
@@ -138,16 +136,10 @@ export default async function ProjectDetailPage({
       <div className="max-w-5xl">
         <div className="flex items-start justify-between mb-8">
           <div className="flex items-start gap-4">
-            <div
-              className={`w-16 h-16 rounded-lg ${project.color} flex-shrink-0`}
-            />
+            <div className={`w-16 h-16 rounded-lg ${project.color} shrink-0`} />
             <div>
-              <h1 className="text-3xl font-bold text-foreground">
-                {project.name}
-              </h1>
-              <p className="text-muted-foreground mt-2">
-                {project.description}
-              </p>
+              <h1 className="text-3xl font-bold text-foreground">{project.name}</h1>
+              <p className="text-muted-foreground mt-2">{project.description}</p>
             </div>
           </div>
           <Button variant="outline" size="icon">
@@ -168,27 +160,19 @@ export default async function ProjectDetailPage({
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-emerald-600">
-                Completed
-              </CardTitle>
+              <CardTitle className="text-sm font-medium text-emerald-600">Completed</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-emerald-600">
-                {stats.completed}
-              </div>
+              <div className="text-2xl font-bold text-emerald-600">{stats.completed}</div>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-orange-500">
-                In Progress
-              </CardTitle>
+              <CardTitle className="text-sm font-medium text-orange-500">In Progress</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-orange-500">
-                {stats.inProgress}
-              </div>
+              <div className="text-2xl font-bold text-orange-500">{stats.inProgress}</div>
             </CardContent>
           </Card>
 
@@ -217,32 +201,22 @@ export default async function ProjectDetailPage({
                         <Checkbox checked={task.status === "done"} />
                         <div className="flex-1">
                           <p
-                            className={`font-medium ${
-                              task.status === "done"
-                                ? "line-through text-muted-foreground"
-                                : "text-foreground"
-                            }`}
+                            className={`font-medium ${task.status === "done" ? "line-through text-muted-foreground" : "text-foreground"}`}
                           >
                             {task.title}
                           </p>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {task.assignee}
-                          </p>
+                          <p className="text-xs text-muted-foreground mt-1">{task.assignee}</p>
                         </div>
                         <span
                           className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium whitespace-nowrap ${
                             task.status === "done"
                               ? "bg-emerald-100 text-emerald-700"
                               : task.status === "in-progress"
-                              ? "bg-orange-100 text-orange-700"
-                              : "bg-gray-100 text-gray-700"
+                                ? "bg-orange-100 text-orange-700"
+                                : "bg-gray-100 text-gray-700"
                           }`}
                         >
-                          {task.status === "in-progress"
-                            ? "In Progress"
-                            : task.status === "done"
-                            ? "Done"
-                            : "To Do"}
+                          {task.status === "in-progress" ? "In Progress" : task.status === "done" ? "Done" : "To Do"}
                         </span>
                       </div>
                     </Link>
@@ -263,8 +237,7 @@ export default async function ProjectDetailPage({
                 <div className="space-y-3">
                   <Progress value={progressPercent} className="h-2" />
                   <p className="text-sm text-muted-foreground">
-                    {project.tasksCompleted} of {project.tasksTotal} tasks
-                    completed
+                    {project.tasksCompleted} of {project.tasksTotal} tasks completed
                   </p>
                 </div>
               </CardContent>
@@ -277,22 +250,15 @@ export default async function ProjectDetailPage({
               </CardHeader>
               <CardContent className="space-y-3">
                 {teamMembers.map((member) => (
-                  <div
-                    key={member.initials}
-                    className="flex items-center gap-3"
-                  >
+                  <div key={member.initials} className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-full ${member.color} text-white text-xs flex items-center justify-center font-bold`}
                     >
                       {member.initials}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-foreground">
-                        {member.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {member.role}
-                      </p>
+                      <p className="text-sm font-medium text-foreground">{member.name}</p>
+                      <p className="text-xs text-muted-foreground">{member.role}</p>
                     </div>
                   </div>
                 ))}
@@ -318,5 +284,6 @@ export default async function ProjectDetailPage({
         </div>
       </div>
     </div>
-  );
+  )
 }
+
