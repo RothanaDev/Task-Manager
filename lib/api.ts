@@ -41,3 +41,11 @@ export async function getTask(id: string) {
 export async function getTasksByProject(projectId: string) {
   return fetchTasksByProject(projectId)
 }
+
+export async function deleteTask(id: string) {
+  const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {
+    method: "DELETE",
+  })
+  if (!response.ok) throw new Error("Failed to delete task")
+  return response.json()
+}

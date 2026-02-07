@@ -44,10 +44,3 @@ This will:
 - `GET /tasks/:id` - Get specific task
 - `GET /tasks?projectId=:id` - Get tasks by project
 
-## Database
-
-The application uses JSON Server with `db.json` as the mock database. It contains:
-- 3 projects (Marketing Campaign, Product Launch, Engineering)
-- 8 tasks across different projects
-- Sample comments and subtasks
-

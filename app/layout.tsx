@@ -1,15 +1,14 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// Font imports removed as they were unused
 import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, CheckSquare, FolderOpen, Plus } from "lucide-react";
+import { LayoutDashboard, CheckSquare, FolderOpen } from "lucide-react";
 import { Providers } from "@/app/providers";
 import "./globals.css";
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+// Font definitions removed as they were unused
 
 export const metadata: Metadata = {
   title: "TaskFlow",
